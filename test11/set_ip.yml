@@ -1,0 +1,30 @@
+- hosts: tnode
+  vars:
+    fedora_os:
+      - Rocky
+
+    node_networks:
+      tnode1.com:
+        - con_name: enp0s8
+          ip_addr: 192.168.20.11/24
+
+      tnode2.com:
+        - con_name: enp0s8
+          ip_addr: 192.168.20.12/24
+
+    net_info: "{{ node_networks.get(inventory_hostname, []) }}"
+
+  tasks:
+    - name: Rocky network ip Setting
+      ansible.builtin.include_role:
+        name: myrole.nmcli
+      when:
+        - ansible_facts.distribution in fedora_os
+        - net_info | length > 0
+
+    - name: Ubuntu network ip Setting
+      ansible.builtin.include_role:
+        name: myrole.netplan
+      when:
+        - ansible_facts.distribution == "Ubuntu"
+        - net_info | length > 0

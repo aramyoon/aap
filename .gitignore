@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.ssh/
+id_rsa
+id_ed25519
+*.pem
+*.key
+secret.yml
+secrets.yml
+.vault_pass
+vault_pass.txt
+.env
+*.retry
+*.log
